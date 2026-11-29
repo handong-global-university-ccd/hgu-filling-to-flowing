@@ -109,7 +109,7 @@ for (const file of files(path.join(SRC, "팀사진"))) {
 
 // 개인 사진 — 이름이 하나면 바로, 동명이인은 파일명의 팀명으로 구분
 /** 팀명이 지금 데이터에 없는 동명이인 사진 → 디자이너 slug (파이브가이즈는 팀 재구성 전 이름, 다른 김하경은 김하경_CoCare) */
-const PERSON_ALIAS = { 김하경_파이브가이즈: "hagyeong-kim" };
+const PERSON_ALIAS = { 김하경_파이브가이즈: "karyn-kim" };
 
 for (const file of files(path.join(SRC, "개인사진"))) {
   const [name, team] = baseName(file).split("_").map(nfc);

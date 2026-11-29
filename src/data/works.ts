@@ -501,7 +501,7 @@ const TEXTS: WorkText[] = [
     title: "공중지대",
     subtitle: "생각이 머무는 상담카페",
     description:
-      "우리는 사유가 가진 힘을 믿습니다. 그 어느 때보다 자신을 이해하고 싶어 하는 시대이지만, 정작 자신의 생각과 감정을 편히 꺼내고 들여다볼 기회는 많지 않습니다. 공중지대는 일상과 상담 사이, 어디에도 완전히 속하지 않은 채 오롯이 자신에게 집중할 수 있는 공간입니다. 차 한 잔과 함께 이야기를 나누고, 흩어진 생각을 정리하며, 미처 알지 못했던 자신을 발견하는 곳입니다. 상담의 부담은 덜고 대화의 가치를 더해, 스스로를 알아가는 시간이 일상의 자연스러운 문화가 되기를 바랍니다.",
+      "우리는 사유가 가진 힘을 믿습니다. 그 어느 때보다 자신을 이해하고 싶어 하는 시대이지만, 정작 자신의 생각과 감정을 편히 꺼내고 들여다볼 기회는 많지 않습니다. 공중지대는 일상과 상담 사이, 어디에도 완전히 속하지 않은 채 오롯이 자신에게 집중할 수 있는 공간입니다. 상담의 부담은 덜고 생각의 가치를 더해, 스스로를 알아가는 시간이 일상의 자연스러운 문화가 되기를 바랍니다.",
     designerSlugs: ["hyeonsu-hwang"],
   },
   {
@@ -1111,10 +1111,10 @@ const TEXTS: WorkText[] = [
     title: "MiMO",
     subtitle: "말과 행동에 움직여 호응하는 쿠션형 동반 로봇",
     description:
-      "MiMO는 사용자의 말과 행동에 움직임으로 호응하며, 일상 속에서 교감을 나누는 쿠션형 동반 로봇입니다. 말을 건네고, 쓰다듬고, 품에 안는 작은 행동에 반응하며 나의 행동이 상대에게 전해지고 있다는 감각을 만듭니다. 익숙한 쿠션에 반응하는 움직임을 더해, 곁에 두는 사물에서 함께하는 존재로 이어지는 경험을 제안합니다.",
+      "MiMO는 손길과 몸짓, 목소리 같은 피지컬 시그널을 읽고, 몸속 두 원판의 움직임과 빛, 소리로 답하는 AI 동반 로봇입니다. 접촉의 위치와 세기, 몸의 움직임, 목소리의 높낮이와 말투에 차량 콘텐츠로 파악한 지금의 활동과 이동 상황까지 함께 읽고, MiMO 로봇과 차량 앱, MiMO AI가 하나로 움직여 응답합니다. 화면 속 대화를 넘어, AI와 피지컬 시그널을 주고받는 새로운 대화를 제안합니다.",
     teamName: "MiMO",
     splitProfiles: true,
-    designerSlugs: ["hagyeong-kim", "jinhui-lee"],
+    designerSlugs: ["karyn-kim", "jinhui-lee"],
   },
   {
     slug: "ux-07",
@@ -1268,7 +1268,7 @@ const TEXTS: WorkText[] = [
     description:
       "ORVET은 천마지 HALO 리더스타운의 복합 문화상업 공간입니다. 서로 다른 세대와 배경을 가진 사람들이 자연스럽게 마주치고, 각자의 취향과 경험을 나누며 관계를 만들어갑니다. 발견과 창작, 미식의 경험을 통해 서로를 알아가고, 만남이 깊은 연결로 이어집니다.",
     teamName: "03Z",
-    designerSlugs: ["hagyeong-kim", "juhyang-lee", "yewon-han"],
+    designerSlugs: ["karyn-kim", "juhyang-lee", "yewon-han"],
   },
   {
     slug: "ux-26",
@@ -1286,7 +1286,7 @@ const TEXTS: WorkText[] = [
       "suwon-choi",
       "seongeun-jung",
       "yeongeun-choi",
-      "hagyeong-kim",
+      "karyn-kim",
       "juhyang-lee",
       "yewon-han",
     ],

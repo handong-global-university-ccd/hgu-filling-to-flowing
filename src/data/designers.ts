@@ -5,7 +5,7 @@ import { WORKS } from "./works.ts";
 
 // 명단·영문명·연락처: '2026 졸업전시 웹사이트 정보 취합' 시트 '디자이너 정보' 탭 기준 (시트 순서).
 // - 동명이인은 학번으로 구분: 김시은 22100133 sieun-kim / 22100134 sieun-kim-2,
-//   김지민 22200184 jimin-kim / 22100191 jimin-kim-2, 김하경 22200205 hagyeong-kim / 22200206 hagyeong-kim-2
+//   김지민 22200184 jimin-kim / 22100191 jimin-kim-2, 김하경 22200205 karyn-kim / 22200206 hagyeong-kim-2
 // - fields 는 참여 작품의 분야, workSlugs 는 아래 DESIGNERS 에서 작품 데이터로 채운다
 // - links 의 Instagram 아이디는 instagram.com 주소로 바꾸고, 추적용 주소 뒷부분(utm 등)은 지웠다
 // TODO: 프로필 사진은 촬영본 들어오면 /media/designers/<slug>/... (npm run pull:drive)
@@ -633,7 +633,7 @@ const RAW_DESIGNERS: Designer[] = [
     workSlugs: [],
   },
   {
-    slug: "hagyeong-kim",
+    slug: "karyn-kim",
     nameKo: "김하경",
     nameEn: "Karyn Hakyung Kim",
     fields: ["ux-product", "ux-space"],

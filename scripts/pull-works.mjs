@@ -67,8 +67,12 @@ const MAX_VIDEO_BYTES = 24 * 1024 * 1024;
  * slug → { 드라이브 파일 번호: [그 번호 다음에 넣을 항목], end: [맨 뒤에 넣을 항목] }. pull:works 를 다시 돌려도 유지된다.
  */
 const EXTRA_PAGES = {
-  // 03Z ORVET — 13번 다음에 영상 (2026-11-29 14장으로 재업로드 후 위치 조정. 재생목록 PLIPHVufuErfU 의 영상)
-  "ux-10": { 13: [{ type: "youtube", id: "g4LbVrVBvIA" }] },
+  // 03Z ORVET — 12번 다음, 마지막 크레딧(13번) 앞에 영상 (재생목록 youtube.com/playlist?list=PLIPHVufuErfU 의 영상, 지금은 1개)
+  "ux-10": { 12: [{ type: "youtube", id: "g4LbVrVBvIA" }] },
+  // J House CONTINUUM — 04·05 사이 시뮬레이션, 07·08 사이 시나리오 영상
+  "ux-03": { 4: [{ type: "youtube", id: "XqcBl6P8NXM" }], 7: [{ type: "youtube", id: "j1UK8gNLjF8" }] },
+  // HALO — 11번 앞(10번 다음)에 영상
+  "ux-26": { 10: [{ type: "youtube", id: "ohGUUC2WJG4" }] },
 };
 
 /**
@@ -109,7 +113,7 @@ const DUP_SID = {
   22100134: "sieun-kim-2",
   22200184: "jimin-kim",
   22100191: "jimin-kim-2",
-  22200205: "hagyeong-kim",
+  22200205: "karyn-kim",
   22200206: "hagyeong-kim-2",
 };
 

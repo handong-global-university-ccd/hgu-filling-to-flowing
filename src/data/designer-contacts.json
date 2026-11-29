@@ -547,16 +547,20 @@
       }
     ]
   },
-  "hagyeong-kim": {
+  "karyn-kim": {
     "email": "hiimkaryn@gmail.com",
     "links": [
       {
-        "label": "https://www.behance.net/hiimkaryn",
+        "label": "Behance",
         "href": "https://www.behance.net/603eaa44"
       },
       {
-        "label": "www.linkedin.com/in/hiimkaryn",
+        "label": "Linkedin",
         "href": "http://www.linkedin.com/in/hiimkaryn"
+      },
+      {
+        "label": "Github",
+        "href": "https://github.com/karynkim"
       },
       {
         "label": "@karyn_kim",
