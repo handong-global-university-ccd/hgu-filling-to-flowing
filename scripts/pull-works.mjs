@@ -64,11 +64,13 @@ const MAX_VIDEO_BYTES = 24 * 1024 * 1024;
 
 /**
  * 드라이브에 파일로 올리지 않은 작업물을 끼워 넣는 곳 — 디자이너가 따로 전달한 것만.
- * slug → { 드라이브 파일 번호: [그 번호 다음에 넣을 항목] }. pull:works 를 다시 돌려도 유지된다.
+ * slug → { 드라이브 파일 번호: [그 번호 다음에 넣을 항목], end: [맨 뒤에 넣을 항목] }. pull:works 를 다시 돌려도 유지된다.
  */
 const EXTRA_PAGES = {
   // 03Z ORVET — 12번 다음에 영상 (재생목록 youtube.com/playlist?list=PLIPHVufuErfU 의 영상, 지금은 1개)
   "ux-10": { 12: [{ type: "youtube", id: "g4LbVrVBvIA" }] },
+  // SUPLY 바로매니저 — 맨 뒤에 영상
+  "service-10": { end: [{ type: "youtube", id: "m4eOFIxoJBA" }] },
 };
 
 /**
@@ -661,6 +663,7 @@ for (const node of folders) {
       entry.pages.push(...(EXTRA_PAGES[slug]?.[Number(f.name.match(/^\d+/)?.[0])] ?? []));
     }
   }
+  entry.pages.push(...(EXTRA_PAGES[slug]?.end ?? []));
 
   if (!entry.thumbnails.length && !entry.pages.length) {
     report.skipped.push(`${label} — 아직 파일 없음`);
