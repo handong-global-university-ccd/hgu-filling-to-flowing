@@ -1754,79 +1754,89 @@
   },
   "communication-47": {
     "thumbnails": [
-      "/media/works/communication-47/thumb-b.webp?v=ee2db669",
+      "/media/works/communication-47/thumb-a.webp?v=f7f6beb8",
       "/media/works/communication-47/thumb-b.webp?v=ee2db669"
     ],
     "pages": [
       {
         "type": "image",
-        "src": "/media/works/communication-47/p01.webp?v=d2921398",
+        "src": "/media/works/communication-47/p01.webp?v=013992d9",
         "width": 1518,
         "height": 2329
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p02.webp?v=8350087f",
+        "src": "/media/works/communication-47/p02.webp?v=df73fe1c",
         "width": 1518,
-        "height": 2329
+        "height": 1045
+      },
+      {
+        "type": "youtube",
+        "id": "dvh6z-MGAcI"
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p03.webp?v=75b57149",
+        "src": "/media/works/communication-47/p04.webp?v=4facdbfb",
         "width": 1518,
-        "height": 1566
+        "height": 1610
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p04.webp?v=60197974",
+        "src": "/media/works/communication-47/p05.webp?v=92a0f5a3",
         "width": 1518,
-        "height": 1964
+        "height": 1077
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p05.webp?v=12852e93",
+        "src": "/media/works/communication-47/p06.webp?v=d97a53d5",
         "width": 1518,
-        "height": 1904
+        "height": 1683
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p06.webp?v=90756999",
+        "src": "/media/works/communication-47/p07.webp?v=be29cef7",
         "width": 1518,
-        "height": 1838
+        "height": 1724
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p07.webp?v=c7ee4a0b",
+        "src": "/media/works/communication-47/p08.webp?v=3070c80f",
         "width": 1518,
-        "height": 1896
+        "height": 2051
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p08.webp?v=b20530c4",
+        "src": "/media/works/communication-47/p09.webp?v=1c9d9309",
         "width": 1518,
-        "height": 2005
+        "height": 1709
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p09.webp?v=0a9a1fab",
+        "src": "/media/works/communication-47/p10.webp?v=6adcf67a",
         "width": 1518,
-        "height": 2067
+        "height": 2196
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p10.webp?v=c29b91d6",
+        "src": "/media/works/communication-47/p11.webp?v=770e5b7d",
         "width": 1518,
-        "height": 1384
+        "height": 1978
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p11.webp?v=a01a6da0",
+        "src": "/media/works/communication-47/p12.webp?v=6de92030",
+        "width": 1518,
+        "height": 1066
+      },
+      {
+        "type": "image",
+        "src": "/media/works/communication-47/p13.webp?v=1bff3ec9",
         "width": 1518,
         "height": 895
       },
       {
         "type": "image",
-        "src": "/media/works/communication-47/p12.webp?v=4040f38c",
+        "src": "/media/works/communication-47/p14.webp?v=41b43641",
         "width": 1518,
         "height": 1898
       }
@@ -1949,7 +1959,7 @@
       },
       {
         "type": "image",
-        "src": "/media/works/communication-49/p07.webp?v=14689e1e",
+        "src": "/media/works/communication-49/p07.webp?v=4f4f64fb",
         "width": 2000,
         "height": 3293
       },
@@ -2429,27 +2439,34 @@
     "pages": [
       {
         "type": "image",
-        "src": "/media/works/communication-60/p01.webp?v=053708a8",
-        "width": 2000,
-        "height": 9881
-      },
-      {
-        "type": "image",
-        "src": "/media/works/communication-60/p02.webp?v=b366825a",
+        "src": "/media/works/communication-60/p01.webp?v=b366825a",
         "width": 2000,
         "height": 3294
       },
       {
         "type": "image",
-        "src": "/media/works/communication-60/p03.webp?v=e918a684",
+        "src": "/media/works/communication-60/p02.webp?v=e918a684",
         "width": 2000,
         "height": 3294
       },
       {
         "type": "image",
-        "src": "/media/works/communication-60/p04.webp?v=7c066070",
+        "src": "/media/works/communication-60/p03.webp?v=e94103f7",
         "width": 2000,
-        "height": 3294
+        "height": 1661
+      },
+      {
+        "type": "video",
+        "src": "/media/works/communication-60/p04.mp4?v=671c5d48",
+        "poster": "/media/works/communication-60/p04.webp?v=c741ac77",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "type": "image",
+        "src": "/media/works/communication-60/p05.webp?v=cbd88e20",
+        "width": 2000,
+        "height": 505
       }
     ]
   },
@@ -4252,13 +4269,22 @@
       },
       {
         "type": "image",
-        "src": "/media/works/service-10/p13.webp?v=113e253e",
+        "src": "/media/works/service-10/p13.webp?v=8b71a2dc",
         "width": 2000,
-        "height": 2679
+        "height": 889
       },
       {
-        "type": "youtube",
-        "id": "m4eOFIxoJBA"
+        "type": "video",
+        "src": "/media/works/service-10/p14.mp4?v=354787ea",
+        "poster": "/media/works/service-10/p14.webp?v=0238bf17",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "type": "image",
+        "src": "/media/works/service-10/p15.webp?v=df75e25d",
+        "width": 2000,
+        "height": 667
       }
     ]
   },
@@ -5004,75 +5030,75 @@
     "pages": [
       {
         "type": "image",
-        "src": "/media/works/ux-10/p01.webp?v=1b983811",
+        "src": "/media/works/ux-10/p01.webp?v=45620e67",
         "width": 2000,
         "height": 3266
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p02.webp?v=32e37ef1",
+        "src": "/media/works/ux-10/p02.webp?v=7bb5fc34",
         "width": 2000,
         "height": 2311
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p03.webp?v=649b2a42",
-        "width": 2000,
-        "height": 4132
-      },
-      {
-        "type": "image",
-        "src": "/media/works/ux-10/p04.webp?v=677dfb9b",
-        "width": 2000,
-        "height": 3581
-      },
-      {
-        "type": "image",
-        "src": "/media/works/ux-10/p05.webp?v=cb2cfd17",
-        "width": 2000,
-        "height": 1935
-      },
-      {
-        "type": "image",
-        "src": "/media/works/ux-10/p06.webp?v=85de4f37",
-        "width": 2000,
-        "height": 2928
-      },
-      {
-        "type": "image",
-        "src": "/media/works/ux-10/p07.webp?v=7fe1c0df",
+        "src": "/media/works/ux-10/p03.webp?v=e78fc068",
         "width": 2000,
         "height": 3294
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p08.webp?v=5b98b732",
+        "src": "/media/works/ux-10/p04.webp?v=326c32ae",
+        "width": 2000,
+        "height": 4132
+      },
+      {
+        "type": "image",
+        "src": "/media/works/ux-10/p05.webp?v=1496b7ab",
+        "width": 2000,
+        "height": 3581
+      },
+      {
+        "type": "image",
+        "src": "/media/works/ux-10/p06.webp?v=b10a3601",
+        "width": 2000,
+        "height": 1935
+      },
+      {
+        "type": "image",
+        "src": "/media/works/ux-10/p07.webp?v=ccb2b95f",
+        "width": 2000,
+        "height": 2928
+      },
+      {
+        "type": "image",
+        "src": "/media/works/ux-10/p08.webp?v=aa6be3d4",
+        "width": 2000,
+        "height": 3294
+      },
+      {
+        "type": "image",
+        "src": "/media/works/ux-10/p09.webp?v=fbb77384",
         "width": 2000,
         "height": 2307
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p09.webp?v=a0f4ac2f",
+        "src": "/media/works/ux-10/p10.webp?v=d91e33fe",
         "width": 2000,
-        "height": 3033
+        "height": 3394
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p10.webp?v=0da37c5e",
+        "src": "/media/works/ux-10/p11.webp?v=998b2f64",
         "width": 2000,
-        "height": 3206
+        "height": 2843
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p11.webp?v=d56e80e5",
+        "src": "/media/works/ux-10/p12.webp?v=9d0b0450",
         "width": 2000,
         "height": 2365
-      },
-      {
-        "type": "image",
-        "src": "/media/works/ux-10/p12.webp?v=7a07041a",
-        "width": 2000,
-        "height": 1240
       },
       {
         "type": "youtube",
@@ -5080,7 +5106,13 @@
       },
       {
         "type": "image",
-        "src": "/media/works/ux-10/p13.webp?v=baafff01",
+        "src": "/media/works/ux-10/p13.webp?v=3d8f23b5",
+        "width": 2000,
+        "height": 1240
+      },
+      {
+        "type": "image",
+        "src": "/media/works/ux-10/p14.webp?v=9e1fedf4",
         "width": 2000,
         "height": 672
       }
@@ -6084,15 +6116,15 @@
   },
   "ux-25": {
     "thumbnails": [
-      "/media/works/ux-25/thumb-a.webp?v=958697ce",
-      "/media/works/ux-25/thumb-b.webp?v=1d67efb4"
+      "/media/works/ux-25/thumb-a.webp?v=508604b8",
+      "/media/works/ux-25/thumb-b.webp?v=b16af3a8"
     ],
     "pages": [
       {
         "type": "image",
-        "src": "/media/works/ux-25/p01.webp?v=5c911d08",
+        "src": "/media/works/ux-25/p01.webp?v=8db3b3c3",
         "width": 2000,
-        "height": 3144
+        "height": 3214
       },
       {
         "type": "video",
@@ -6103,37 +6135,37 @@
       },
       {
         "type": "image",
-        "src": "/media/works/ux-25/p03.webp?v=93006536",
+        "src": "/media/works/ux-25/p03.webp?v=64a60385",
         "width": 2000,
         "height": 3244
       },
       {
         "type": "image",
-        "src": "/media/works/ux-25/p04.webp?v=dfc4c34b",
+        "src": "/media/works/ux-25/p04.webp?v=ef3f3e11",
         "width": 2000,
         "height": 3225
       },
       {
         "type": "image",
-        "src": "/media/works/ux-25/p05.webp?v=9d169006",
+        "src": "/media/works/ux-25/p05.webp?v=1161156d",
         "width": 2000,
         "height": 3632
       },
       {
         "type": "image",
-        "src": "/media/works/ux-25/p06.webp?v=b25d6527",
+        "src": "/media/works/ux-25/p06.webp?v=0585f5b3",
         "width": 2000,
         "height": 5632
       },
       {
         "type": "image",
-        "src": "/media/works/ux-25/p07.webp?v=fc457bd1",
+        "src": "/media/works/ux-25/p07.webp?v=757c9cb1",
         "width": 2000,
         "height": 4464
       },
       {
         "type": "image",
-        "src": "/media/works/ux-25/p08.webp?v=fe2069f8",
+        "src": "/media/works/ux-25/p08.webp?v=67092646",
         "width": 2000,
         "height": 826
       }

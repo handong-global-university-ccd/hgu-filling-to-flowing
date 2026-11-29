@@ -119,7 +119,8 @@ function fillLoop<T>(items: T[], min: number): T[] {
  *         행 사이: 위 16 · 흰 1px 선 · 아래 16 (선 포함 행 간격 106 — 1px 선이라 아래는 15)
  * - 펼침: #333(Neutral/700) 패널 폭 1920, 글자 흰색. 좌측 위(24, 30)에 분야명 + 소개 문구(Pretendard 18/26, 시안 줄바꿈)
  *         우측(right 24, top 22)에 썸네일 그리드 8열 131×112, 간격 16 (폭 1160 = 화면 폭 60.42%)
- *         패널 높이는 썸네일 수에 맞춘다 — 썸네일 위아래 22 (고정 540 이면 작품이 적을 때 아래가 빈다)
+ *         패널 높이는 썸네일 수에 맞춘다 — 썸네일 위아래 22 (고정 540 이면 작품이 적을 때 아래가 빈다).
+ *         단 UX Space(썸네일 한 줄)는 시안(2884:5161)대로 최소 288
  *         패널 위는 흰 선 아래 16, 패널 아래는 바로 흰 선 (검은 여백 없음)
  * - 클릭: 분야명·패널을 누르면 Works 의 그 분야로 간다 (/works/?field=…). 썸네일은 그 작품으로.
  *         터치 기기는 첫 탭에 펼치고, 펼친 패널을 누르면 이동한다
@@ -241,7 +242,11 @@ export default function FieldAccordion({ worksByField }: { worksByField: Record<
                     initial="enter"
                     animate="shown"
                     exit="leave"
-                    className="relative overflow-hidden bg-neutral-800 text-fg-inverse"
+                    className={cn(
+                      "relative overflow-hidden bg-neutral-800 text-fg-inverse",
+                      // UX Space 는 썸네일이 한 줄이라 내용대로면 178 — 시안(2884:5161) 높이 288 로 둔다
+                      field.key === "ux-space" && "md:min-h-[288px]",
+                    )}
                   >
                     {/* 패널 아무 데나 누르면 Works 의 이 분야로 — 썸네일은 그 위에 따로 링크 */}
                     <Link

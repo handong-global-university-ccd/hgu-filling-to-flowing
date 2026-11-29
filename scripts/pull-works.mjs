@@ -67,10 +67,8 @@ const MAX_VIDEO_BYTES = 24 * 1024 * 1024;
  * slug → { 드라이브 파일 번호: [그 번호 다음에 넣을 항목], end: [맨 뒤에 넣을 항목] }. pull:works 를 다시 돌려도 유지된다.
  */
 const EXTRA_PAGES = {
-  // 03Z ORVET — 12번 다음에 영상 (재생목록 youtube.com/playlist?list=PLIPHVufuErfU 의 영상, 지금은 1개)
-  "ux-10": { 12: [{ type: "youtube", id: "g4LbVrVBvIA" }] },
-  // SUPLY 바로매니저 — 맨 뒤에 영상
-  "service-10": { end: [{ type: "youtube", id: "m4eOFIxoJBA" }] },
+  // 03Z ORVET — 13번 다음에 영상 (2026-11-29 14장으로 재업로드 후 위치 조정. 재생목록 PLIPHVufuErfU 의 영상)
+  "ux-10": { 13: [{ type: "youtube", id: "g4LbVrVBvIA" }] },
 };
 
 /**
@@ -281,7 +279,8 @@ const md5 = (file) =>
 async function fetchTo(file, dest) {
   // 구글 문서(ID 가 긴 것)는 글자로, 나머지는 원본 그대로
   const urls = [
-    ...(file.id.length > 40 ? [`https://docs.google.com/document/d/${file.id}/export?format=txt`] : []),
+    // HTML 로 받는다 — txt 는 글자에 건 하이퍼링크 주소가 빠진다 (제목만 적고 링크를 걸어 둔 문서가 있다)
+    ...(file.id.length > 40 ? [`https://docs.google.com/document/d/${file.id}/export?format=html`] : []),
     `https://drive.usercontent.google.com/download?id=${file.id}&export=download&confirm=t`,
   ];
   for (const url of urls) {
@@ -289,7 +288,9 @@ async function fetchTo(file, dest) {
       try {
         // 큰 영상(1GB 가까운 4K 원본도 있다)은 메모리에 다 올리지 않고 바로 파일로 쓴다
         const res = await fetch(url, { signal: AbortSignal.timeout(30 * 60_000) });
-        if (!res.ok || (res.headers.get("content-type") ?? "").includes("text/html")) throw new Error();
+        // 드라이브가 파일 대신 안내 페이지(HTML)를 주면 실패로 본다 — 구글 문서 HTML 내보내기는 예외
+        const html = (res.headers.get("content-type") ?? "").includes("text/html");
+        if (!res.ok || (html && !url.includes("/export?format=html"))) throw new Error();
         await pipeline(Readable.fromWeb(res.body), createWriteStream(`${dest}.part`));
         renameSync(`${dest}.part`, dest);
         return dest;
@@ -312,6 +313,11 @@ function urlsIn(file, name) {
     text = execFileSync("unzip", ["-p", file, "word/document.xml", "word/_rels/document.xml.rels"]).toString(
       "utf8",
     );
+  }
+  // 구글 문서 HTML: 링크는 google.com/url?q=<주소> 로 감싸져 있다 — 그 안의 주소만 쓴다 (글꼴·스크립트 주소 제외)
+  if (/<html/i.test(text)) {
+    const linked = [...text.matchAll(/google\.com\/url\?q=([^&"]+)/g)].map((m) => decodeURIComponent(m[1]));
+    text = [...linked, text.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&")].join(" ");
   }
   return [...new Set(text.match(/https?:\/\/[^\s"'<>)]+/g) ?? [])].filter(
     (u) =>
@@ -341,8 +347,25 @@ const settingsSince = (() => {
   return since;
 })();
 
+/**
+ * 결과 파일 → 그걸 만든 원본 (드라이브 파일 ID 등). 결과 이름은 순서(p04 …)라, 드라이브에 파일이 끼어들면
+ * 같은 이름이 다른 원본을 가리키게 된다 — 수정 시각만 보면 옛 결과를 그대로 써 버리므로 원본도 맞는지 본다.
+ * --rebuild-images: 기록이 없는 이미지 결과를 한 번 다시 만든다 (기록 시작 전 결과 점검용, 영상은 그대로)
+ */
+const SOURCES_FILE = path.join(CACHE, "_sources.json");
+const sources = existsSync(SOURCES_FILE) ? JSON.parse(readFileSync(SOURCES_FILE, "utf8")) : {};
+const saveSources = () => writeFileSync(SOURCES_FILE, JSON.stringify(sources));
+const REBUILD_IMAGES = process.argv.includes("--rebuild-images");
+
 const fresh = (src, out) => {
+  const key = path.relative(OUT, out);
+  const from = path.basename(src);
+  const known = sources[key];
+  sources[key] = from;
   if (FORCE || !existsSync(out)) return false;
+  if (known !== undefined && known !== from) return false;
+  if (known === undefined && REBUILD_IMAGES && !/\.(mp4|mov|m4v)$/i.test(src) && !/\.mp4$/.test(out))
+    return false;
   const t = statSync(out).mtimeMs;
   return t >= statSync(src).mtimeMs && t >= settingsSince;
 };
@@ -621,6 +644,8 @@ for (const node of folders) {
   // 작품파일이 비어 있으면 전체보기로 대신한다
   if (!pageFiles.length) {
     pageFiles = [...node.files, ...(pagesDir?.files ?? [])].filter((f) => OVERVIEW.test(f.name));
+    // 번호 없이 올린 영상(영상_학번.mp4)도 전체보기 뒤에 붙인다
+    pageFiles.push(...(pagesDir?.files ?? []).filter((f) => !/^\d+/.test(f.name) && isVideo(f.name)));
     if (pageFiles.length) report.note.push(`${label} — 작품파일이 없어 전체보기로 대신함`);
   }
   let i = 0;
@@ -670,6 +695,7 @@ for (const node of folders) {
     continue;
   }
   media[slug] = entry;
+  saveSources();
   report.ok.push(`${label} → ${slug} (썸네일 ${entry.thumbnails.length}, 상세 ${entry.pages.length})`);
 }
 
