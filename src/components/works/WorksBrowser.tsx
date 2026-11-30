@@ -120,9 +120,25 @@ export default function WorksBrowser({ items }: { items: Item[] }) {
             {project.title && (
               <h1 className="text-body-lg max-lg:text-[14px] max-lg:leading-[22px]">{project.title}</h1>
             )}
-            <p className="mt-1 text-kr-body leading-[1.7] max-lg:hidden">지도교수 | {project.advisor}</p>
+            {/* 전시 제목이 없으면(Service Design) 지도교수 줄이 맨 위, 제목 자리 크기로 */}
+            {/* 제목이 없으면 제목 자리 크기(18 · 모바일 14/22)로 */}
+            <p
+              className={cn(
+                "max-lg:hidden",
+                project.title ? "mt-1 text-kr-body leading-[1.7]" : "text-body-lg",
+              )}
+            >
+              지도교수 | {project.advisor}
+            </p>
             {/* 모바일은 "지도교수: 이름" 10/16 */}
-            <p className="mt-1 text-[10px] leading-4 lg:hidden">지도교수: {project.advisor}</p>
+            <p
+              className={cn(
+                "lg:hidden",
+                project.title ? "mt-1 text-[10px] leading-4" : "text-[14px] leading-[22px]",
+              )}
+            >
+              지도교수: {project.advisor}
+            </p>
             {project.intro.length > 0 && (
               <>
                 <div className="mt-6 flex max-w-[1067px] flex-col gap-1 text-kr-body leading-[1.7] break-keep max-lg:hidden lg:whitespace-pre-line">
