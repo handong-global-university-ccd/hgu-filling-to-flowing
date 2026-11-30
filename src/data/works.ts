@@ -1021,7 +1021,7 @@ const TEXTS: WorkText[] = [
       "TUNE은 세분화된 조작 단위로 개인의 감각에 맞는 차량 환경을 조율하는 통합 조작 인터페이스입니다. AI와의 대화로 원하는 환경을 설정하고, 하나의 다이얼에서 선택한 구간을 더 작은 단위로 나누어 세밀하게 조절합니다. 말로 표현하기 어려운 섬세한 요구를 반영한 가장 최적의 차량 환경을 만들어갑니다.",
     teamName: "Forky",
     splitProfiles: true,
-    designerSlugs: ["eunjin-kim", "juhui-lee"],
+    designerSlugs: ["eunjin-kim", "joohee-lee"],
   },
   {
     slug: "ux-22",
@@ -1144,7 +1144,7 @@ const TEXTS: WorkText[] = [
     subtitle: "중증 지적장애인 일상 자립 지원 AI 동행 서비스",
     description:
       "혼란의 순간을, 다시 세상과 맞닿는 따뜻한 온도로. ON:DO는 중증 지적장애인이 예상치 못한 상황을 마주했을 때, 익숙한 안내와 필요한 도움을 연결하는 AI 동행 서비스입니다. 판단이 필요한 순간 켜지는 연결 ‘ON’과 다시 스스로 해내는 움직임 ‘DO’를 통해, 오늘 멈춰 선 순간이 내일의 한 걸음이 되도록 일상 속 자립을 함께합니다.",
-    designerSlugs: ["juhui-lee"],
+    designerSlugs: ["joohee-lee"],
   },
   {
     slug: "ux-13",

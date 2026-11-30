@@ -797,7 +797,7 @@ const RAW_DESIGNERS: Designer[] = [
     workSlugs: [],
   },
   {
-    slug: "juhui-lee",
+    slug: "joohee-lee",
     nameKo: "이주희",
     nameEn: "Joohee Lee",
     fields: ["ux-product"],
