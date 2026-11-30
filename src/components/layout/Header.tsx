@@ -26,8 +26,8 @@ const HEADER_NAV = (["/works", "/designers", "/about", "/archive"] as const).map
 );
 
 const ARCHIVE_TABS = [
-  { key: "behind", label: "Behind", href: "/archive/" },
   { key: "exhibition", label: "Exhibition View", href: "/archive/exhibition/" },
+  { key: "behind", label: "Behind", href: "/archive/" },
 ] as const;
 
 /**
