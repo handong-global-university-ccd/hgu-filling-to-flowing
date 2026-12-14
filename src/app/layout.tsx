@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     "디자인 졸업전시",
   ],
   authors: [{ name: "한동대학교 콘텐츠융합디자인학부", url: SITE_URL }],
+  verification: {
+    google: "vsKTv2FbAsZl69IEXscv-9jvhNbo1wk_duKWUWwl7PY",
+    other: { "naver-site-verification": "01e04833c6aa09707aad4f9c6bd45be3300cbb9e" },
+  },
   ...pageMeta({ description: SITE_DESCRIPTION }),
 };
 
