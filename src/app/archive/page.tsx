@@ -5,8 +5,14 @@ import { ARCHIVE_TILES } from "@/data/archive-layout";
 import ARCHIVE_PHOTOS from "@/data/archive-photos.json";
 import ArchivePreparing from "@/components/archive/ArchivePreparing";
 import { ARCHIVE_READY } from "@/data/archive";
+import { SITE } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Archive — Behind" };
+export const metadata: Metadata = pageMeta({
+  title: "Archive — Behind",
+  description: `${SITE.fullTitle} 「${SITE.title}」 준비 과정 비하인드 사진`,
+  path: "/archive/",
+});
 
 /**
  * 비하인드 사진 (npm run pull:archive → src/data/archive-photos.json) 을 판의 193칸에 나눠 넣는다.

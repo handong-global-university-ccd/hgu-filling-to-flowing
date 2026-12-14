@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import PageShell from "@/components/layout/PageShell";
 import DesignerList, { type DesignerRow } from "@/components/designers/DesignerList";
 import { WorksFilterProvider } from "@/components/works/works-filter";
-import { getDesigners } from "@/data/designers";
+import { DESIGNERS, getDesigners } from "@/data/designers";
+import { SITE } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { getWork } from "@/data/works";
 import { FIELDS } from "@/data/types";
 
-export const metadata: Metadata = { title: "Designers" };
+export const metadata: Metadata = pageMeta({
+  title: "Designers",
+  description: `${SITE.fullTitle}에 참여한 디자이너 ${DESIGNERS.length}명 — 이름·분야·연락처와 참여 작품`,
+  path: "/designers/",
+});
 
 const fieldLabel = (key: string) => FIELDS.find((f) => f.key === key)?.label ?? key;
 

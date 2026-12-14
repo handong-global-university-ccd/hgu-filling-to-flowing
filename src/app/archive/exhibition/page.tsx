@@ -3,11 +3,16 @@ import Image from "next/image";
 import PageShell from "@/components/layout/PageShell";
 import { SITE } from "@/lib/site";
 import { asset } from "@/lib/asset";
+import { pageMeta } from "@/lib/seo";
 import ArchivePreparing from "@/components/archive/ArchivePreparing";
 import { ARCHIVE_READY } from "@/data/archive";
 import photos from "@/data/exhibition-photos.json";
 
-export const metadata: Metadata = { title: "Archive — Exhibition View" };
+export const metadata: Metadata = pageMeta({
+  title: "Archive — Exhibition View",
+  description: `${SITE.fullTitle} 「${SITE.title}」 전시 현장 사진 — ${SITE.period}, ${SITE.place}`,
+  path: "/archive/exhibition/",
+});
 
 // 전시 현장 사진 — npm run pull:exhibition 이 드라이브 "Archive 페이지" 폴더에서 받아 exhibition-photos.json 을 쓴다 (810×540)
 

@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import CrosshairCursor from "@/components/cursor/CrosshairCursor";
 import Hotjar from "@/components/analytics/Hotjar";
 import { SITE } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_URL, pageMeta } from "@/lib/seo";
 import { ZOOM_SCRIPT } from "@/lib/zoom";
 
 // 폰트는 모두 self-host (학교망·CI에서 Google Fonts 접속 실패 방지)
@@ -22,16 +23,22 @@ const pretendard = localFont({
   display: "swap",
 });
 
+// canonical·og:url 은 페이지마다 따로 — 여기 두면 모든 하위 페이지가 홈을 가리키게 된다
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: { default: `${SITE.title} | ${SITE.fullTitle}`, template: `%s | ${SITE.title}` },
-  description: `${SITE.fullTitle} — ${SITE.period}, ${SITE.place}`,
-  openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    siteName: SITE.title,
-    // TODO: public/og.png (1200×630) 추가
-  },
+  applicationName: SITE.title,
+  keywords: [
+    "FILLING TO FLOWING",
+    "한동대학교 졸업전시",
+    "한동대 졸업작품전",
+    "콘텐츠융합디자인학부",
+    "CCD Degree Show",
+    "2026 졸업전시",
+    "디자인 졸업전시",
+  ],
+  authors: [{ name: "한동대학교 콘텐츠융합디자인학부", url: SITE_URL }],
+  ...pageMeta({ description: SITE_DESCRIPTION }),
 };
 
 export const viewport: Viewport = {

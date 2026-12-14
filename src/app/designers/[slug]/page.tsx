@@ -6,6 +6,9 @@ import { WorksFilterProvider } from "@/components/works/works-filter";
 import { DESIGNERS, getDesigner, getDesigners } from "@/data/designers";
 import { getWork } from "@/data/works";
 import { FIELDS } from "@/data/types";
+import { SITE } from "@/lib/site";
+import { clip, designerJsonLd, pageMeta, realImage } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -15,7 +18,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/designers/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const d = getDesigner(slug);
-  return d ? { title: `${d.nameKo} ${d.nameEn}` } : {};
+  if (!d) return {};
+  const works = d.workSlugs.map(getWork).filter((w) => w !== undefined);
+  const workText = works.length ? ` 참여 작품: ${works.map((w) => w.title).join(", ")}.` : "";
+  return pageMeta({
+    title: `${d.nameKo} ${d.nameEn}`,
+    description: clip(
+      `${d.nameKo}(${d.nameEn}) — ${d.fields.map(fieldLabel).join(", ")}.${workText} ${SITE.fullTitle}`,
+    ),
+    path: `/designers/${d.slug}/`,
+    image: realImage(d.profile),
+    type: "profile",
+  });
 }
 
 const fieldLabel = (key: string) => FIELDS.find((f) => f.key === key)?.label ?? key;
@@ -27,7 +41,8 @@ const fieldLabel = (key: string) => FIELDS.find((f) => f.key === key)?.label ?? 
  */
 export default async function DesignerDetailPage({ params }: PageProps<"/designers/[slug]">) {
   const { slug } = await params;
-  if (!getDesigner(slug)) notFound();
+  const current = getDesigner(slug);
+  if (!current) notFound();
 
   const list = getDesigners();
   const designers: ProfileDesigner[] = list.map((d) => ({
@@ -51,6 +66,12 @@ export default async function DesignerDetailPage({ params }: PageProps<"/designe
   return (
     <WorksFilterProvider>
       <PageShell filters compact mobileTitle={{ title: "Designers", backHref: "/designers/" }}>
+        <JsonLd
+          data={designerJsonLd(
+            current,
+            current.workSlugs.map(getWork).filter((w) => w !== undefined),
+          )}
+        />
         <DesignerProfile designers={designers} initialIndex={initialIndex} />
         <div className="h-75 max-md:h-[86px]" />
       </PageShell>

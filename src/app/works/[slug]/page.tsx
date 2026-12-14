@@ -8,6 +8,9 @@ import MobileCredits from "@/components/works/MobileCredits";
 import WorkPages from "@/components/works/WorkPages";
 import { WORKS, getOtherWorks, getWork } from "@/data/works";
 import { getDesigner } from "@/data/designers";
+import { SITE } from "@/lib/site";
+import { clip, fieldLabel, pageMeta, realImage, workJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { asset } from "@/lib/asset";
 
 // 정적 export: 빌드 시 모든 작품 페이지를 미리 생성
@@ -20,11 +23,15 @@ export async function generateMetadata({ params }: PageProps<"/works/[slug]">): 
   const { slug } = await params;
   const work = getWork(slug);
   if (!work) return {};
-  return {
+  const names = work.designerSlugs.map((s) => getDesigner(s)?.nameKo ?? s).join(", ");
+  const lead = [work.subtitle, `${fieldLabel(work.field)} · ${names}`].filter(Boolean).join(" — ");
+  return pageMeta({
     title: work.title,
-    description: work.description,
-    openGraph: { images: [asset(work.thumbnails[0])] },
-  };
+    description: clip(work.description ? `${lead}. ${work.description}` : `${lead}. ${SITE.fullTitle}`),
+    path: `/works/${work.slug}/`,
+    image: realImage(work.thumbnails[0]) ?? realImage(work.photo),
+    type: "article",
+  });
 }
 
 /**
@@ -55,6 +62,7 @@ export default async function WorkDetailPage({ params }: PageProps<"/works/[slug
 
   return (
     <PageShell mobileTitle={{ title: work.title, backHref: "/works/" }}>
+      <JsonLd data={workJsonLd(work, designers)} />
       {/* 모바일 (2563:7046 팀 / 2573:20660 개인): ← 헤더 아래 제목·부제·설명 → 20 → 작업물 → 80 → 사진·참여자 → 80 → Others */}
       <article className="flex flex-col gap-4 px-margin pt-[46px] max-lg:gap-10 max-md:gap-5 max-md:pt-0 lg:flex-row lg:items-start lg:pt-[clamp(16px,calc(var(--svh)-1024px),46px)]">
         {/* 좌측 정보 — 스크롤해도 고정 */}

@@ -3,10 +3,15 @@ import Image from "next/image";
 import PageShell from "@/components/layout/PageShell";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/cn";
+import { clip, pageMeta } from "@/lib/seo";
 import { ABOUT_MESSAGE, COMMITTEE_LEADS, COMMITTEE_TEAMS, HOST, THANKS } from "@/data/about";
 import { HOME_INTRO } from "@/data/home";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMeta({
+  title: "About",
+  description: clip(`${SITE.fullTitle} 「${SITE.title}」 — ${HOME_INTRO.join(" ")}`),
+  path: "/about/",
+});
 
 /**
  * 모바일 후원사 로고 (Figma 2499:4632) — "후원사" 라벨 오른쪽 이름 칸에 3개씩 두 줄 (줄 높이 22).

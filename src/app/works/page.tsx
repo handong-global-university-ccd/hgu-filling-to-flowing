@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import PageShell from "@/components/layout/PageShell";
 import WorksBrowser from "@/components/works/WorksBrowser";
 import { WorksFilterProvider } from "@/components/works/works-filter";
-import { getWorks } from "@/data/works";
+import { WORKS, getWorks } from "@/data/works";
+import { FIELDS } from "@/data/types";
+import { SITE } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { getDesigner } from "@/data/designers";
 
-export const metadata: Metadata = { title: "Works" };
+export const metadata: Metadata = pageMeta({
+  title: "Works",
+  description: `${SITE.fullTitle} 작품 ${WORKS.length}점 — ${FIELDS.map((f) => f.label).join(", ")}`,
+  path: "/works/",
+});
 
 export default function WorksPage() {
   // Figma 카드 캡션은 한글 이름이다. 검색도 한글 이름으로 걸린다

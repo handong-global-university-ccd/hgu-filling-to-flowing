@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Intro from "@/components/intro/Intro";
 import PageShell from "@/components/layout/PageShell";
@@ -18,6 +19,10 @@ import {
   VERSE_DELAY,
 } from "@/data/home";
 import { asset } from "@/lib/asset";
+import { DESIGNERS } from "@/data/designers";
+import { WORKS } from "@/data/works";
+import { SITE_DESCRIPTION, pageMeta, siteJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { INTRO_SEEN_SCRIPT, INTRO_SKIP_SCRIPT } from "@/lib/intro";
 
 /**
@@ -41,6 +46,8 @@ import { INTRO_SEEN_SCRIPT, INTRO_SKIP_SCRIPT } from "@/lib/intro";
  * - 로고타입 → 말씀: 전시 소개와 같은 모션으로 FILLING → TO FLOWING → 말씀 두 줄이 한 줄씩 올라온다 (HomeTitle)
  * - 전시 소개: 줄마다 아래에서 천천히 올라온다 (RevealLines)
  */
+export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
+
 export default function HomePage() {
   // TODO: Figma 설명대로 분야별 썸네일은 랜덤 순서 → 클라이언트에서 섞기(hydration 불일치 주의)
   const worksByField = Object.fromEntries(FIELDS.map((f) => [f.key, getWorks(f.key)])) as Record<
@@ -50,6 +57,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={siteJsonLd({ works: WORKS.length, designers: DESIGNERS.length })} />
       <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
       <Intro />
       {/* 인트로 위로 올라오는 레이어 */}
